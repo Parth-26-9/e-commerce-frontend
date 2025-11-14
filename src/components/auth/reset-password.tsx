@@ -15,7 +15,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 export const ResetPassword = () => {
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
-  console.log(`Token received: ${token}`);
   const router = useRouter();
   const onSubmit = async (values: z.infer<typeof ResetPasswordSchema>) => {
     if (values.newPassword !== values.confirmPassword) {

@@ -18,26 +18,25 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import axios from "axios";
 import { authUtils } from "@/components/utils/auth";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export const LoginForm = () => {
   const searchParams = useSearchParams();
-  const token = searchParams.get("token");
 
   const onSubmit = async (values: z.infer<typeof LoginSchema>) => {
     try {
       const response = await axios.post(
         "http://localhost:3009/auth/login",
-        values,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
+        values
       );
       if (response.data.accessToken) {
         authUtils.setToken(response.data.accessToken);
         toast.success(response.data.message || "Login successful!");
+        await axios.get("http://localhost:3009/user/me", {
+          headers: {
+            Authorization: `Bearer ${response.data?.accessToken}`,
+          },
+        });
       } else {
         toast.error("Something is wrong!");
       }
