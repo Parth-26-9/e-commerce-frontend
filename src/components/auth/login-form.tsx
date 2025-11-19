@@ -21,8 +21,6 @@ import { authUtils } from "@/components/utils/auth";
 import { useRouter, useSearchParams } from "next/navigation";
 
 export const LoginForm = () => {
-  const searchParams = useSearchParams();
-
   const onSubmit = async (values: z.infer<typeof LoginSchema>) => {
     try {
       const response = await axios.post(
@@ -64,9 +62,7 @@ export const LoginForm = () => {
       headerLabel="Welcome back"
       backButtonsLabelAndHref={[
         { href: "/auth/registration", label: `Don't have an account?` },
-        { href: `/auth/forget-password`, label: `Forgot your password?` },
       ]}
-      showSocial
     >
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
